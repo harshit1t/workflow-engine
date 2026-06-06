@@ -1,0 +1,17 @@
+{
+  "name": "@flowforge/kafka",
+  "version": "1.0.0",
+  "description": "Kafka client package for FlowForge messaging",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "rimraf dist tsconfig.tsbuildinfo"
+  },
+  "dependencies": {
+    "kafkajs": "^2.2.4"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  }
+}

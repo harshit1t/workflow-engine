@@ -1,0 +1,17 @@
+{
+  "name": "@flowforge/common",
+  "version": "1.0.0",
+  "description": "Shared interfaces, schemas and utilities for FlowForge",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "rimraf dist tsconfig.tsbuildinfo"
+  },
+  "dependencies": {
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  }
+}

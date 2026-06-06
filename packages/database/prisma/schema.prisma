@@ -1,0 +1,70 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum ExecutionStatus {
+  CREATED
+  RUNNING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum StepExecutionStatus {
+  CREATED
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+model WorkflowDefinition {
+  id          String              @id @default(uuid()) @db.Uuid
+  name        String
+  description String              @default("")
+  steps       Json
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+  executions  WorkflowExecution[]
+}
+
+model WorkflowExecution {
+  id             String                  @id @default(uuid()) @db.Uuid
+  workflowId     String                  @db.Uuid
+  status         ExecutionStatus         @default(CREATED)
+  currentStep    String?
+  startedAt      DateTime                @default(now())
+  completedAt    DateTime?
+  workflow       WorkflowDefinition      @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  stepExecutions WorkflowStepExecution[]
+
+  @@index([workflowId])
+}
+
+model WorkflowStepExecution {
+  id           String              @id @default(uuid()) @db.Uuid
+  executionId  String              @db.Uuid
+  stepName     String
+  status       StepExecutionStatus @default(CREATED)
+  attemptCount Int                 @default(1)
+  errorMessage String?             @db.Text
+  startedAt    DateTime            @default(now())
+  completedAt  DateTime?
+  execution    WorkflowExecution   @relation(fields: [executionId], references: [id], onDelete: Cascade)
+
+  @@index([executionId])
+}
+
+model IdempotencyRecord {
+  id        String   @id @default(uuid()) @db.Uuid
+  key       String   @unique
+  operation String
+  status    String
+  response  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

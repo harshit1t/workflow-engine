@@ -1,0 +1,25 @@
+{
+  "name": "@flowforge/worker-service",
+  "version": "1.0.0",
+  "description": "Distributed background worker service for FlowForge",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "clean": "rimraf dist tsconfig.tsbuildinfo"
+  },
+  "dependencies": {
+    "@flowforge/common": "*",
+    "@flowforge/database": "*",
+    "@flowforge/logger": "*",
+    "@flowforge/kafka": "*",
+    "@flowforge/redis": "*",
+    "dotenv": "^16.4.5",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "@flowforge/logger",
+  "version": "1.0.0",
+  "description": "Shared structured logging using Pino for FlowForge",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "rimraf dist tsconfig.tsbuildinfo"
+  },
+  "dependencies": {
+    "pino": "^9.0.0"
+  },
+  "devDependencies": {
+    "pino-pretty": "^11.0.0",
+    "typescript": "^5.4.5"
+  }
+}

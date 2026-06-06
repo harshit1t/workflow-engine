@@ -1,0 +1,26 @@
+{
+  "name": "@flowforge/api-service",
+  "version": "1.0.0",
+  "description": "Fastify HTTP API service for FlowForge",
+  "main": "dist/server.js",
+  "types": "dist/server.d.ts",
+  "scripts": {
+    "build": "tsc -b",
+    "start": "node dist/server.js",
+    "dev": "tsx watch src/server.ts",
+    "clean": "rimraf dist tsconfig.tsbuildinfo"
+  },
+  "dependencies": {
+    "@flowforge/common": "*",
+    "@flowforge/database": "*",
+    "@flowforge/logger": "*",
+    "@flowforge/kafka": "*",
+    "@flowforge/redis": "*",
+    "dotenv": "^16.4.5",
+    "fastify": "^4.26.2",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  }
+}
